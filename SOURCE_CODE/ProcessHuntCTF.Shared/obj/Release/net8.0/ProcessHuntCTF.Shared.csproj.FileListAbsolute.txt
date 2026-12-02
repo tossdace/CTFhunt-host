@@ -1,0 +1,15 @@
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\bin\Release\net8.0\ProcessHuntCTF.Shared.deps.json
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\bin\Release\net8.0\ProcessHuntCTF.Shared.dll
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\bin\Release\net8.0\ProcessHuntCTF.Shared.pdb
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\bin\Release\net8.0\ProcessHuntCTF.Shared.xml
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\obj\Release\net8.0\ProcessHuntCTF.Shared.csproj.AssemblyReference.cache
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\obj\Release\net8.0\ProcessHuntCTF.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\obj\Release\net8.0\ProcessHuntCTF.Shared.AssemblyInfoInputs.cache
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\obj\Release\net8.0\ProcessHuntCTF.Shared.AssemblyInfo.cs
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\obj\Release\net8.0\ProcessHuntCTF.Shared.csproj.CoreCompileInputs.cache
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\obj\Release\net8.0\ProcessHuntCTF.Shared.sourcelink.json
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\obj\Release\net8.0\ProcessHuntCTF.Shared.dll
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\obj\Release\net8.0\refint\ProcessHuntCTF.Shared.dll
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\obj\Release\net8.0\ProcessHuntCTF.Shared.xml
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\obj\Release\net8.0\ProcessHuntCTF.Shared.pdb
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\ProcessHuntCTF.Shared\obj\Release\net8.0\ref\ProcessHuntCTF.Shared.dll

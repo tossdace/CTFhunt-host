@@ -1,0 +1,6 @@
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\obj\Release\net8.0-windows\win-x64\ProcessHuntCTF.Host.csproj.AssemblyReference.cache
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\obj\Release\net8.0-windows\win-x64\MainWindow.g.cs
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\obj\Release\net8.0-windows\win-x64\App.g.cs
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\obj\Release\net8.0-windows\win-x64\GeneratedInternalTypeHelper.g.cs
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\obj\Release\net8.0-windows\win-x64\Presenter_MarkupCompile.cache
+C:\Users\dhyan\ProcessHuntCTF-HOST\SOURCE_CODE\obj\Release\net8.0-windows\win-x64\Presenter_MarkupCompile.lref

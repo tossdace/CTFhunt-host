@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ProcessHuntCTF.Shared</name>
+    </assembly>
+    <members>
+        <member name="T:ProcessHuntCTF.Shared.Configuration.HostConfig">
+            <summary>
+            HOST application configuration.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Configuration.PlayerConfig">
+            <summary>
+            PLAYER application configuration.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Configuration.ClueSchedule">
+            <summary>
+            Individual clue schedule entry.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Models.Competition">
+            <summary>
+            Represents a CTF competition.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Models.CompetitionStatus">
+            <summary>
+            Competition status enumeration.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Models.Participant">
+            <summary>
+            Represents a participant in the competition.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Models.ParticipantStatus">
+            <summary>
+            Participant status enumeration.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Models.ChallengeInstance">
+            <summary>
+            Represents a unique challenge instance for a participant.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Models.ChallengeStatus">
+            <summary>
+            Challenge status enumeration.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Models.ClueDelivery">
+            <summary>
+            Represents a delivered clue.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Models.FlagSubmission">
+            <summary>
+            Represents a flag submission for verification.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Models.ScoreboardEntry">
+            <summary>
+            Scoreboard entry for export/display.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Services.ChallengeManager">
+            <summary>
+            Manages challenge instance generation, deployment, and cleanup.
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Services.ChallengeManager.GenerateChallenge(System.String,System.String)">
+            <summary>
+            Generates a complete challenge instance for a participant.
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Services.ChallengeManager.DeployChallenge(ProcessHuntCTF.Shared.Models.ChallengeInstance,System.String)">
+            <summary>
+            Deploys the challenge to the filesystem: creates directory, writes .dat file, copies worker executable.
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Services.ChallengeManager.StartWorkerProcess(ProcessHuntCTF.Shared.Models.ChallengeInstance)">
+            <summary>
+            Starts the worker process for a challenge.
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Services.ChallengeManager.StopWorkerProcess(ProcessHuntCTF.Shared.Models.ChallengeInstance)">
+            <summary>
+            Stops the worker process for a challenge.
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Services.ChallengeManager.CleanupChallenge(ProcessHuntCTF.Shared.Models.ChallengeInstance)">
+            <summary>
+            Cleans up all challenge files and stops the worker process.
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Services.ChallengeManager.ResetChallenge(ProcessHuntCTF.Shared.Models.ChallengeInstance,System.String)">
+            <summary>
+            Resets a challenge: cleans up old instance and generates a fresh one.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Services.ChallengeDeploymentResult">
+            <summary>
+            Result of challenge deployment.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Services.ProcessStartResult">
+            <summary>
+            Result of starting a worker process.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Services.CleanupResult">
+            <summary>
+            Result of cleanup operation.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Services.ChallengeTimerService">
+            <summary>
+            Manages the challenge timer and clue delivery schedule.
+            Uses a monotonic timer (Stopwatch) to ensure accuracy regardless of system clock changes.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Services.CompetitionManager">
+            <summary>
+            Manages the competition lifecycle from the HOST perspective.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Services.PlayerChallengeService">
+            <summary>
+            Runs the challenge on the participant's computer (PLAYER application).
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Services.PlayerStateManager">
+            <summary>
+            Handles loading/saving player challenge state.
+            </summary>
+        </member>
+        <member name="T:ProcessHuntCTF.Shared.Utilities.CryptoUtilities">
+            <summary>
+            Cryptographic utilities for flag generation and encoding.
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Utilities.CryptoUtilities.GenerateFlag">
+            <summary>
+            Generates a cryptographically secure random flag.
+            Format: CTF{base64url_encoded_random_bytes}
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Utilities.CryptoUtilities.EncodeFlagToBase64(System.String)">
+            <summary>
+            Encodes a flag string to Base64 (standard, with padding).
+            This is what gets written to the .dat file.
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Utilities.CryptoUtilities.DecodeFlagFromBase64(System.String)">
+            <summary>
+            Decodes a Base64 string back to the flag.
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Utilities.CryptoUtilities.IsValidFlagFormat(System.String)">
+            <summary>
+            Validates a flag format.
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Utilities.CryptoUtilities.GenerateChallengeDirectoryName(System.String)">
+            <summary>
+            Generates a random challenge directory name.
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Utilities.CryptoUtilities.GenerateDatFileName">
+            <summary>
+            Generates a random .dat filename.
+            </summary>
+        </member>
+        <member name="M:ProcessHuntCTF.Shared.Utilities.CryptoUtilities.SelectRandomProcessName(System.Collections.Generic.List{System.String})">
+            <summary>
+            Selects a random fictional process name.
+            </summary>
+        </member>
+    </members>
+</doc>
