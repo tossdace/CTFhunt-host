@@ -1,0 +1,254 @@
+﻿<Window x:Class="ProcessHuntCTF.Host.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ProcessHuntCTF.Host"
+        mc:Ignorable="d"
+        Title="PROCESS HUNT CTF 2.0 - Presenter Control Panel"
+        Height="800" Width="1200"
+        MinHeight="700" MinWidth="1000"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="True"
+        Topmost="False">
+    <Window.DataContext>
+        <local:MainViewModel />
+    </Window.DataContext>
+    
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="🎯" FontSize="28" Margin="0,0,12,0" VerticalAlignment="Center" />
+                    <StackPanel>
+                        <TextBlock Text="PROCESS HUNT CTF 2.0" Style="{StaticResource TitleText}" />
+                        <TextBlock Text="Digital Forensics Competition Platform" Style="{StaticResource SubtitleText}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
+                    <Border Style="{StaticResource CardBorder}" Padding="16,8" Margin="0,0,16,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="⏱️" FontSize="16" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <StackPanel>
+                                <TextBlock Text="COMPETITION TIMER" FontSize="10" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock x:Name="CompetitionTimerText" Text="00:00:00" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentGreenBrush}" FontFamily="{StaticResource MonoFont}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="16,8" Margin="0,0,16,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="👥" FontSize="16" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <StackPanel>
+                                <TextBlock Text="PARTICIPANTS" FontSize="10" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock x:Name="ParticipantCountText" Text="0" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBlueBrush}" FontFamily="{StaticResource MonoFont}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource CardBorder}" Padding="16,8">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🏆" FontSize="16" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <StackPanel>
+                                <TextBlock Text="STATUS" FontSize="10" Foreground="{StaticResource TextMutedBrush}" />
+                                <TextBlock x:Name="CompetitionStatusText" Text="NOT STARTED" FontSize="16" FontWeight="Bold" Foreground="{StaticResource AccentYellowBrush}" FontFamily="{StaticResource MonoFont}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                    <CheckBox x:Name="DemoModeCheckBox" Content="DEMO MODE" FontWeight="Bold" Foreground="{StaticResource AccentYellowBrush}" VerticalAlignment="Center" Margin="0,0,16,0" Checked="DemoModeCheckBox_Checked" Unchecked="DemoModeCheckBox_Unchecked" />
+                    <Button x:Name="CreateCompetitionBtn" Content="➕ NEW COMPETITION" Style="{StaticResource SuccessButton}" Click="CreateCompetitionBtn_Click" Padding="16,8" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Competition Controls -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="COMPETITION CONTROLS" Style="{StaticResource SubtitleText}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <Button x:Name="GenerateParticipantBtn" Content="➕ ADD PARTICIPANT" Style="{StaticResource PrimaryButton}" Click="GenerateParticipantBtn_Click" IsEnabled="False" Margin="0,0,8,0" />
+                <Button x:Name="GeneratePlayerPackageBtn" Content="📦 GENERATE PLAYER PACKAGE" Style="{StaticResource PrimaryButton}" Click="GeneratePlayerPackageBtn_Click" IsEnabled="False" Margin="0,0,8,0" />
+                <Button x:Name="StartChallengeBtn" Content="▶️ START CHALLENGE" Style="{StaticResource SuccessButton}" Click="StartChallengeBtn_Click" IsEnabled="False" Margin="0,0,8,0" />
+                <Button x:Name="ResetChallengeBtn" Content="🔄 RESET SELECTED" Style="{StaticResource SecondaryButton}" Click="ResetChallengeBtn_Click" IsEnabled="False" Margin="0,0,8,0" />
+                <Button x:Name="EndChallengeBtn" Content="⏹️ END COMPETITION" Style="{StaticResource DangerButton}" Click="EndChallengeBtn_Click" IsEnabled="False" Margin="0,0,8,0" />
+                <Button x:Name="ExportCsvBtn" Content="📊 EXPORT CSV" Style="{StaticResource SecondaryButton}" Click="ExportCsvBtn_Click" IsEnabled="False" Margin="0,0,8,0" />
+                <Button x:Name="CleanupBtn" Content="🧹 CLEANUP" Style="{StaticResource DangerButton}" Click="CleanupBtn_Click" IsEnabled="False" />
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="400" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="350" MinWidth="300" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Participants List -->
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="PARTICIPANTS" Style="{StaticResource SubtitleText}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock x:Name="ActiveCountText" Text="Active: 0" FontSize="11" Foreground="{StaticResource AccentGreenBrush}" FontFamily="{StaticResource MonoFont}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <TextBlock x:Name="CompletedCountText" Text="Completed: 0" FontSize="11" Foreground="{StaticResource AccentBlueBrush}" FontFamily="{StaticResource MonoFont}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+
+                    <DataGrid x:Name="ParticipantsGrid" Grid.Row="1" ItemsSource="{Binding Participants}" SelectedItem="{Binding SelectedParticipant, Mode=TwoWay}" 
+                              IsReadOnly="True" SelectionChanged="ParticipantsGrid_SelectionChanged" RowHeight="32">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding ParticipantId}" Width="100" FontFamily="{StaticResource MonoFont}" />
+                            <DataGridTextColumn Header="NAME" Binding="{Binding Name}" Width="*" />
+                            <DataGridTextColumn Header="COMPUTER" Binding="{Binding ComputerIdentifier}" Width="120" FontFamily="{StaticResource MonoFont}" FontSize="11" />
+                            <DataGridTemplateColumn Header="STATUS" Width="110">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Status}" FontFamily="{StaticResource MonoFont}" FontSize="11" FontWeight="SemiBold" 
+                                                   Foreground="{Binding Status, Converter={StaticResource StatusToColorConverter}}" 
+                                                   VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="STARTED" Binding="{Binding StartedAt, StringFormat='{}{0:HH:mm:ss}'}" Width="80" FontFamily="{StaticResource MonoFont}" FontSize="11" />
+                            <DataGridTextColumn Header="SUBMITTED" Binding="{Binding SubmittedAt, StringFormat='{}{0:HH:mm:ss}'}" Width="80" FontFamily="{StaticResource MonoFont}" FontSize="11" />
+                            <DataGridTemplateColumn Header="FLAG" Width="60">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding HasValidSubmission, Converter={StaticResource BoolToCheckConverter}}" 
+                                                   Foreground="{Binding HasValidSubmission, Converter={StaticResource BoolToColorConverter}}" 
+                                                   FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="RANK" Binding="{Binding Rank}" Width="50" FontFamily="{StaticResource MonoFont}" FontWeight="Bold" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- Splitter -->
+            <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Center" Background="{StaticResource BorderBrush}" />
+
+            <!-- Right Panel: Details & Verification -->
+            <Border Grid.Column="2" Style="{StaticResource CardBorder}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Participant Details -->
+                    <TextBlock Grid.Row="0" Text="PARTICIPANT DETAILS" Style="{StaticResource SubtitleText}" Margin="0,0,0,8" />
+                    
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="ParticipantDetailsPanel">
+                            <TextBlock x:Name="NoParticipantSelectedText" Text="Select a participant to view details" Style="{StaticResource SubtitleText}" Foreground="{StaticResource TextMutedBrush}" HorizontalAlignment="Center" Margin="0,40,0,0" />
+                            
+                            <!-- Details shown when participant is selected -->
+                            <StackPanel x:Name="SelectedParticipantPanel" Visibility="Collapsed">
+                                <GroupBox Header="IDENTITY">
+                                    <StackPanel>
+                                        <TextBlock Text="PARTICIPANT ID:" Style="{StaticResource SubtitleText}" FontSize="10" Margin="0,4,0,0" />
+                                        <TextBlock x:Name="DetailParticipantId" Style="{StaticResource MonoText}" FontSize="14" FontWeight="Bold" />
+                                        <TextBlock Text="NAME:" Style="{StaticResource SubtitleText}" FontSize="10" Margin="0,8,0,0" />
+                                        <TextBlock x:Name="DetailName" Style="{StaticResource MonoText}" />
+                                        <TextBlock Text="COMPUTER:" Style="{StaticResource SubtitleText}" FontSize="10" Margin="0,8,0,0" />
+                                        <TextBlock x:Name="DetailComputer" Style="{StaticResource MonoText}" FontSize="11" />
+                                    </StackPanel>
+                                </GroupBox>
+
+                                <GroupBox Header="CHALLENGE INFO" Margin="0,8,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="CHALLENGE ID:" Style="{StaticResource SubtitleText}" FontSize="10" Margin="0,4,0,0" />
+                                        <TextBlock x:Name="DetailChallengeId" Style="{StaticResource MonoText}" FontSize="11" />
+                                        <TextBlock Text="PROCESS NAME:" Style="{StaticResource SubtitleText}" FontSize="10" Margin="0,8,0,0" />
+                                        <TextBlock x:Name="DetailProcessName" Style="{StaticResource MonoText}" FontSize="12" FontWeight="Bold" Foreground="{StaticResource AccentYellowBrush}" />
+                                        <TextBlock Text="DIRECTORY:" Style="{StaticResource SubtitleText}" FontSize="10" Margin="0,8,0,0" />
+                                        <TextBlock x:Name="DetailDirectory" Style="{StaticResource MonoText}" FontSize="10" TextWrapping="Wrap" />
+                                        <TextBlock Text=".DAT FILE:" Style="{StaticResource SubtitleText}" FontSize="10" Margin="0,8,0,0" />
+                                        <TextBlock x:Name="DetailDatFile" Style="{StaticResource MonoText}" FontSize="11" />
+                                    </StackPanel>
+                                </GroupBox>
+
+                                <GroupBox Header="TIMING" Margin="0,8,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="STARTED:" Style="{StaticResource SubtitleText}" FontSize="10" Margin="0,4,0,0" />
+                                        <TextBlock x:Name="DetailStarted" Style="{StaticResource MonoText}" />
+                                        <TextBlock Text="ELAPSED:" Style="{StaticResource SubtitleText}" FontSize="10" Margin="0,8,0,0" />
+                                        <TextBlock x:Name="DetailElapsed" Style="{StaticResource MonoText}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource AccentGreenBrush}" />
+                                        <TextBlock Text="SUBMITTED:" Style="{StaticResource SubtitleText}" FontSize="10" Margin="0,8,0,0" />
+                                        <TextBlock x:Name="DetailSubmitted" Style="{StaticResource MonoText}" />
+                                    </StackPanel>
+                                </GroupBox>
+
+                                <GroupBox Header="FLAG VERIFICATION" Margin="0,8,0,0">
+                                    <StackPanel>
+                                        <Label Content="ENTER SUBMITTED FLAG:" />
+                                        <TextBox x:Name="FlagInputBox" Margin="0,4,0,0" Height="36" KeyDown="FlagInputBox_KeyDown" />
+                                        <Button x:Name="VerifyFlagBtn" Content="✅ VERIFY FLAG" Style="{StaticResource SuccessButton}" Click="VerifyFlagBtn_Click" Margin="0,8,0,0" IsEnabled="False" />
+                                        <TextBlock x:Name="VerificationResultText" Margin="0,8,0,0" Style="{StaticResource MonoText}" FontSize="12" />
+                                    </StackPanel>
+                                </GroupBox>
+
+                                <GroupBox Header="ANSWER KEY (PRESENTER ONLY)" Margin="0,8,0,0" Foreground="{StaticResource AccentRedBrush}">
+                                    <StackPanel>
+                                        <TextBlock Text="FLAG:" Style="{StaticResource SubtitleText}" FontSize="10" Margin="0,4,0,0" />
+                                        <TextBlock x:Name="DetailFlag" Style="{StaticResource MonoText}" FontSize="11" FontWeight="Bold" Foreground="{StaticResource AccentGreenBrush}" />
+                                        <TextBlock Text="ENCODED (BASE64):" Style="{StaticResource SubtitleText}" FontSize="10" Margin="0,8,0,0" />
+                                        <TextBlock x:Name="DetailEncodedFlag" Style="{StaticResource MonoText}" FontSize="10" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </GroupBox>
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Quick Actions -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button x:Name="CopyChallengeDirBtn" Content="📁 COPY DIR" Style="{StaticResource SecondaryButton}" Click="CopyChallengeDirBtn_Click" IsEnabled="False" Margin="0,0,8,0" Padding="12,6" />
+                        <Button x:Name="OpenChallengeDirBtn" Content="📂 OPEN" Style="{StaticResource SecondaryButton}" Click="OpenChallengeDirBtn_Click" IsEnabled="False" Padding="12,6" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="3" Style="{StaticResource CardBorder}" Margin="0,12,0,0" Padding="8,4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusText" Text="Ready. Create a competition to begin." Style="{StaticResource SubtitleText}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" x:Name="VersionText" Text="v2.0.0" Style="{StaticResource MonoText}" FontSize="10" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <TextBlock Grid.Column="2" Text="made by tossdace" Style="{StaticResource MonoText}" FontSize="10" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

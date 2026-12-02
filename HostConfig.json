@@ -1,0 +1,13 @@
+{
+  "CompetitionName": "PROCESS HUNT CTF 2.0",
+  "DefaultDurationMinutes": 15,
+  "DataDirectory": "Data",
+  "AnswerKeysDirectory": "AnswerKeys",
+  "ScoreboardDirectory": "Scoreboard",
+  "LogsDirectory": "Logs",
+  "EnableNetworkVerification": false,
+  "NetworkHost": "127.0.0.1",
+  "NetworkPort": 8080,
+  "AutoSaveResults": true,
+  "DemoModeAccelerator": 15
+}
